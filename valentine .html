@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine ❤️</title>
+
+<style>
+body {
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.box {
+  background: rgba(255,255,255,0.2);
+  padding: 40px;
+  border-radius: 25px;
+  z-index: 2;
+  max-width: 380px;
+}
+
+.hidden { display: none; }
+
+h1 { font-size: 2.2em; }
+
+.btns { margin-top: 20px; }
+
+button {
+  padding: 12px 30px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.yes {
+  background: white;
+  color: #ff4d6d;
+}
+
+.no {
+  background: #ff4d6d;
+  color: white;
+  margin-left: 10px;
+  position: relative;
+}
+
+.gift {
+  font-size: 40px;
+  background: white;
+  color: #ff4d6d;
+  margin: 10px;
+}
+
+.big-heart {
+  font-size: 120px;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <!-- PAGE 1 -->
+  <div id="page1">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <div class="btns">
+      <button class="yes" onclick="yesClick()">Yes 💖</button>
+      <button class="no" id="noBtn" onclick="moveNo()">No 💔</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 – GIFTS -->
+  <div id="page2" class="hidden">
+    <h1>Thank you for being my Valentine 💖</h1>
+    <p>There are three gifts for you &lt;3</p>
+    <button class="gift" onclick="gift1()">🎁</button>
+    <button class="gift" onclick="gift2()">🎁</button>
+    <button class="gift" onclick="gift3()">🎁</button>
+  </div>
+
+  <!-- MOVIE -->
+  <div id="movie" class="hidden">
+    <h1>🎟️ Movie Ticket</h1>
+    <p>Our movie date is booked ❤️</p>
+    <button onclick="backToGifts()">Back</button>
+  </div>
+
+  <!-- DINNER -->
+  <div id="dinner" class="hidden">
+    <h1>🍽️ Dinner Together</h1>
+    <p>A romantic dinner awaits us ✨</p>
+    <button onclick="backToGifts()">Back</button>
+  </div>
+
+  <!-- WARNING -->
+  <div id="warning" class="hidden">
+    <h1 style="color:red;">⚠️ WARNING</h1>
+    <p>This is a very precious gift ❤️<br>Don’t break this</p>
+  </div>
+
+  <!-- HEART -->
+  <div id="heart" class="hidden">
+    <div class="big-heart">❤️</div>
+    <h1>Forever Yours 💖</h1>
+  </div>
+
+</div>
+
+<script>
+let noCount = 0;
+let gift3Count = 0;
+const noBtn = document.getElementById("noBtn");
+
+/* NO button movement positions */
+const positions = [
+  { top: "20px", right: "20px" },
+  { bottom: "20px", left: "20px" },
+  { top: "20px", left: "20px" },
+  { bottom: "20px", right: "20px" }
+];
+
+function moveNo() {
+  noBtn.style.position = "absolute";
+  const pos = positions[noCount % positions.length];
+
+  noBtn.style.top = "auto";
+  noBtn.style.bottom = "auto";
+  noBtn.style.left = "auto";
+  noBtn.style.right = "auto";
+
+  if (pos.top) noBtn.style.top = pos.top;
+  if (pos.bottom) noBtn.style.bottom = pos.bottom;
+  if (pos.left) noBtn.style.left = pos.left;
+  if (pos.right) noBtn.style.right = pos.right;
+
+  noCount++;
+}
+
+function yesClick() {
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+}
+
+function hideAll() {
+  document.querySelectorAll(".box > div")
+    .forEach(div => div.classList.add("hidden"));
+}
+
+/* Gift actions */
+function backToGifts() {
+  hideAll();
+  page2.classList.remove("hidden");
+}
+
+function gift1() {
+  hideAll();
+  movie.classList.remove("hidden");
+}
+
+function gift2() {
+  hideAll();
+  dinner.classList.remove("hidden");
+}
+
+function gift3() {
+  gift3Count++;
+
+  if (gift3Count === 1) {
+    hideAll();
+    warning.classList.remove("hidden");
+
+    // ⏱️ 5 seconds warning time
+    setTimeout(() => {
+      backToGifts();
+    }, 5000);
+
+  } else {
+    hideAll();
+    heart.classList.remove("hidden");
+  }
+}
+</script>
+
+</body>
+</html>
